@@ -1,0 +1,19 @@
+# FractalLauncher site — Cloudflare Workers (static assets)
+# IMPORTANT: if you already have a Worker serving launcher.extremeteam.online,
+# set "name" below to THAT Worker's exact name before deploying, otherwise
+# Cloudflare will try to attach the custom domain to a second Worker and fail.
+name = "launcher-extremeteam-site"
+compatibility_date = "2026-12-22"
+workers_dev = false
+
+[assets]
+directory = "./public"
+# Real 404s (public/404.html). Do NOT use "single-page-application":
+# it returns 200 + homepage for /sitemap.xml and every dead URL (soft 404).
+not_found_handling = "404-page"
+# /downloads -> 301 -> /downloads/  (matches sitemap, canonicals, internal links)
+html_handling = "force-trailing-slash"
+
+[[routes]]
+pattern = "launcher.extremeteam.online"
+custom_domain = true
